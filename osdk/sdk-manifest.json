@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaigo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKaigo",
+  "ontologySha256": "505a1c8928385c2c80bd5a7a2458933b7e0235af4e692a22800890f49f89d40b",
+  "ontologyMetadataSha256": "999c5f5e6ba5d0b6e9f5c76a41148d8e2f21db8d2d17dcb854666ab2ab398163",
+  "sdkTreeSha256": "d2432e5021b188658d22068820f946d24135d2567f4bb4a7a492e3822524ac88",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e1dbcaf783853c4bd09ca145f905963183c49f8b41e08d6d25151d472a75114a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2c65f7742d473b553555c133dd947fec6cff70479922e6230b2589d3eca365b1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "470a55f672b42465d61f8be951507b460f903934a0d3a105f0cc3b34a86acebc"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEntitlementDiscrepancy.ts",
+      "sha256": "1c0bbcdf3e5d0b2ce76b53d63d66c04e76af2f2dfbc0258a25826c1b974d4a6b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishRobotModel.ts",
+      "sha256": "6e1a0466e7c8ccd50667aecb0a81777d81095013c36684f96a4b4ca3c9a670ab"
+    },
+    {
+      "path": "sdk/ontology/actions/recalculateBenefitEstimate.ts",
+      "sha256": "cddb1bda6f7e0bc8f8cc338cf3956203330db1dec5747addbc4eaa99c35f320d"
+    },
+    {
+      "path": "sdk/ontology/actions/submitInquiry.ts",
+      "sha256": "8117f807d20819991db37bb394d7b91d46620416a3036f78cfd475a9c724f99e"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleSectionVisibility.ts",
+      "sha256": "0fb680d1622d9f513c0f243db7faa165a371fb8df3be56e9e3aa8f2af5909bc5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9cd481477f727493de2b3b4d354bb997bc1c4676c0b9c7b4b346f9018592b267"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a223c1e1036febaeae5a3d93c500c9ff10c094f0f7329683df0a4062b7e69d69"
+    },
+    {
+      "path": "sdk/ontology/objects/CareInsuranceBenefit.ts",
+      "sha256": "a026a6edbd7aa9f170eb44650645ea4bd6191f608e201cb3479c8ecf240bb047"
+    },
+    {
+      "path": "sdk/ontology/objects/CareLevelEntitlement.ts",
+      "sha256": "ebfab51fb47e4c26cff2f5c72958e4114013008502f2aa063b725227cf138f9a"
+    },
+    {
+      "path": "sdk/ontology/objects/InquiryRequest.ts",
+      "sha256": "1f19a4a42f050d172ef0af1c24b3b7649bd7c93832b55bbe82dd3bf9c0e92699"
+    },
+    {
+      "path": "sdk/ontology/objects/LandingPageSection.ts",
+      "sha256": "c0f27dad876b8c412dd2c8fa8ad5cea2b85a2130a7f64921dca8d17ff8a1e0b9"
+    },
+    {
+      "path": "sdk/ontology/objects/PricingPlan.ts",
+      "sha256": "a5e5423a3f3141ff3cdc6d5f5b4fbbd7a9456d86628d9205f003f5fa3931cc90"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotModel.ts",
+      "sha256": "c98ae52d8e53d691e494ae0d192230323fb593555d0dc67b5ed1b7d157f78eea"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

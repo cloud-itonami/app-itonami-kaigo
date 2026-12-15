@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kaigo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kaigorobotcare.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kaigo")
+  (:iri-base "https://itonami.cloud/ns/kaigo-robot-care#")
+
+  (class :kaigo-robot-care/RobotModel
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/modelCode :kaigo-robot-care/productName :kaigo-robot-care/careScenario :kaigo-robot-care/releaseDate :kaigo-robot-care/isAvailable])
+    (:invariant "Every RobotModel must have a unique modelCode and a non-null productName before being linked to any PricingPlan.")
+    (:meaning "governed-artifact"))
+
+  (class :kaigo-robot-care/CareInsuranceBenefit
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/careLevel :kaigo-robot-care/estimatedSubsidyAmount :kaigo-robot-care/selfPayRatio :kaigo-robot-care/municipalityCode :kaigo-robot-care/isEstimateOnly])
+    (:invariant "CareInsuranceBenefit records must always carry isEstimateOnly=true; authoritative determinations are made by municipalities, not this system")
+    (:meaning "governed-artifact"))
+
+  (class :kaigo-robot-care/CareLevelEntitlement
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/careLevelCode :kaigo-robot-care/monthlyLimitAmount :kaigo-robot-care/effectiveFrom :kaigo-robot-care/hasKnownDiscrepancy])
+    (:invariant "CareLevelEntitlement records with hasKnownDiscrepancy=true must be annotated with a discrepancy note before being displayed on the landing p")
+    (:meaning "governed-artifact"))
+
+  (class :kaigo-robot-care/PricingPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/planName :kaigo-robot-care/monthlyFeeAmount :kaigo-robot-care/contractTermMonths :kaigo-robot-care/includesMaintenance :kaigo-robot-care/isFeatured])
+    (:invariant "InquiryRequest records must have a responseDeadline set within 48 hours of submittedAt to ensure timely follow-up.")
+    (:meaning "governed-artifact"))
+
+  (class :kaigo-robot-care/InquiryRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/inquiryType :kaigo-robot-care/submittedAt :kaigo-robot-care/isResponded :kaigo-robot-care/responseDeadline])
+    (:invariant "LandingPageSection records must have unique sectionKey values and displayOrder values that form a contiguous sequence starting from 1.")
+    (:meaning "governed-artifact"))
+
+  (class :kaigo-robot-care/LandingPageSection
+    (:extends [:kotoba/Resource])
+    (:implements [:kaigo-robot-care/DomainGovernedArtifact])
+    (:primary-key :kaigo-robot-care/entityId)
+    (:required [:kaigo-robot-care/entityId :kaigo-robot-care/sectionKey :kaigo-robot-care/displayOrder :kaigo-robot-care/isVisible :kaigo-robot-care/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A section of the Giemon Kaigo single-page application, tracking content blocks and their rendering state."))
+
+  (relation :kaigo-robot-care/modelPricingPlan
+    (:from :kaigo-robot-care/RobotModel)
+    (:to :kaigo-robot-care/PricingPlan)
+    (:foreign-key :kaigo-robot-care/entityId))
+
+  (relation :kaigo-robot-care/benefitCareLevel
+    (:from :kaigo-robot-care/CareInsuranceBenefit)
+    (:to :kaigo-robot-care/CareLevelEntitlement)
+    (:foreign-key :kaigo-robot-care/entityId))
+
+  (relation :kaigo-robot-care/inquiryRobotModel
+    (:from :kaigo-robot-care/InquiryRequest)
+    (:to :kaigo-robot-care/RobotModel)
+    (:foreign-key :kaigo-robot-care/entityId))
+
+  (relation :kaigo-robot-care/sectionRobotModel
+    (:from :kaigo-robot-care/LandingPageSection)
+    (:to :kaigo-robot-care/RobotModel)
+    (:foreign-key :kaigo-robot-care/entityId))
+
+  (relation :kaigo-robot-care/sectionPricingPlan
+    (:from :kaigo-robot-care/LandingPageSection)
+    (:to :kaigo-robot-care/PricingPlan)
+    (:foreign-key :kaigo-robot-care/entityId))
+
+  (action :kaigo-robot-care/publish-robot-model
+    (:target :kaigo-robot-care/RobotModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a robot model to the landing page, making it visible in the product introduction section."))
+
+  (action :kaigo-robot-care/recalculate-benefit-estimate
+    (:target :kaigo-robot-care/CareInsuranceBenefit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the home-renovation subsidy estimate based on updated care level entitlement data."))
+
+  (action :kaigo-robot-care/flag-entitlement-discrepancy
+    (:target :kaigo-robot-care/CareLevelEntitlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a care level entitlement record as having a known discrepancy in the limit table."))
+
+  (action :kaigo-robot-care/submit-inquiry
+    (:target :kaigo-robot-care/InquiryRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new inquiry request record from the landing page contact form."))
+
+  (action :kaigo-robot-care/toggle-section-visibility
+    (:target :kaigo-robot-care/LandingPageSection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggles the visibility state of a landing page section."))
+
+)
