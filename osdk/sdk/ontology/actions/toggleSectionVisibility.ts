@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleSectionVisibility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayOrder: {
-      displayName: 'DisplayOrder';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +59,23 @@ export namespace toggleSectionVisibility {
       nullable: false;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    order: {
+      displayName: 'Order';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sectionKey: {
       displayName: 'SectionKey';
@@ -80,12 +98,14 @@ export namespace toggleSectionVisibility {
   };
 
   /**
-   * Toggles the visibility state of a landing page section.
+   * Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly displayOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,7 +117,11 @@ export namespace toggleSectionVisibility {
 
     readonly isVisible: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly order: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sectionKey: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace toggleSectionVisibility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Toggles the visibility state of a landing page section.
+     * Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleSectionVisibility.Params,
@@ -124,20 +148,23 @@ export namespace toggleSectionVisibility {
 }
 
 /**
- * Toggles the visibility state of a landing page section.
+ * Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} displayOrder
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isVisible
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} order
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sectionKey
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace toggleSectionVisibility {
 export interface toggleSectionVisibility extends ActionDefinition<toggleSectionVisibility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleSectionVisibility';
-    description: 'Toggles the visibility state of a landing page section.';
+    description: 'Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.';
     displayName: 'Toggle Section Visibility';
     modifiedEntities: {
       LandingPageSection: {

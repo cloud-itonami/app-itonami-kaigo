@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PricingPlan } from './PricingPlan.js';
 import type { InquiryRequest } from './InquiryRequest.js';
 import type { LandingPageSection } from './LandingPageSection.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +21,43 @@ import type {
 
 export namespace RobotModel {
   export type PropertyKeys =
-    | 'careScenario'
+    | 'canonicalTargetId'
+    | 'careLevelSupport'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAvailable'
-    | 'modelCode'
-    | 'productName'
+    | 'modelName'
+    | 'monthlyPrice'
+    | 'ontologyVerificationState'
     | 'releaseDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly inquiryRequests: $SingleLinkAccessor<InquiryRequest>;
-    readonly pageSections: $SingleLinkAccessor<LandingPageSection>;
+    readonly landingPageSections: $SingleLinkAccessor<LandingPageSection>;
     readonly pricingPlans: PricingPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CareScenario'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careScenario: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CareLevelSupport'
+     */
+    readonly careLevelSupport: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +97,33 @@ export namespace RobotModel {
     /**
      *   property status: active
      *
-     *   display name: 'ModelCode'
+     *   display name: 'ModelName'
      */
-    readonly modelCode: $PropType['string'] | undefined;
+    readonly modelName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'MonthlyPrice'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly monthlyPrice: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReleaseDate'
      */
     readonly releaseDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +166,7 @@ export interface RobotModel extends $ObjectTypeDefinition {
     strictProps: RobotModel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RobotModel';
-    description: 'A home-care robot product listed on the Giemon Kaigo landing page, including specs and care scenarios.';
+    description: 'A home-care robot product listed on the Giemon Kaigo landing page.';
     displayName: 'Robot Model';
     icon: {
       type: 'blueprint';
@@ -150,15 +175,17 @@ export interface RobotModel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       inquiryRequests: $ObjectMetadata.Link<InquiryRequest, false>;
-      pageSections: $ObjectMetadata.Link<LandingPageSection, false>;
+      landingPageSections: $ObjectMetadata.Link<LandingPageSection, false>;
       pricingPlans: $ObjectMetadata.Link<PricingPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +194,15 @@ export interface RobotModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CareScenario'
+       *   display name: 'CanonicalTargetId'
        */
-      careScenario: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CareLevelSupport'
+       */
+      careLevelSupport: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +242,33 @@ export interface RobotModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModelCode'
+       *   display name: 'ModelName'
        */
-      modelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      modelName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'MonthlyPrice'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      monthlyPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReleaseDate'
        */
       releaseDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

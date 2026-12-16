@@ -11,20 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagEntitlementDiscrepancy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    careLevelCode: {
-      displayName: 'CareLevelCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    careLevel: {
+      displayName: 'CareLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    createdAt: {
-      displayName: 'CreatedAt';
+    copayRatio: {
+      displayName: 'CopayRatio';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
-    effectiveFrom: {
-      displayName: 'EffectiveFrom';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -53,17 +59,29 @@ export namespace flagEntitlementDiscrepancy {
       nullable: false;
       type: 'string';
     };
-    hasKnownDiscrepancy: {
-      displayName: 'HasKnownDiscrepancy';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    monthlyLimitAmount: {
-      displayName: 'MonthlyLimitAmount';
+    monthlyLimit: {
+      displayName: 'MonthlyLimit';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +98,16 @@ export namespace flagEntitlementDiscrepancy {
   };
 
   /**
-   * Marks a care level entitlement record as having a known discrepancy in the limit table.
+   * Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.
    */
   export interface Params {
-    readonly careLevelCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly careLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly copayRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly effectiveFrom: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +117,13 @@ export namespace flagEntitlementDiscrepancy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasKnownDiscrepancy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly monthlyLimitAmount: ActionParam.PrimitiveType<'double'>;
+    readonly monthlyLimit: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace flagEntitlementDiscrepancy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a care level entitlement record as having a known discrepancy in the limit table.
+     * Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagEntitlementDiscrepancy.Params,
@@ -124,28 +148,31 @@ export namespace flagEntitlementDiscrepancy {
 }
 
 /**
- * Marks a care level entitlement record as having a known discrepancy in the limit table.
+ * Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} careLevelCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} careLevel
+ * @param {ActionParam.PrimitiveType<"double">} copayRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} effectiveFrom
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasKnownDiscrepancy]
- * @param {ActionParam.PrimitiveType<"double">} monthlyLimitAmount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"double">} monthlyLimit
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagEntitlementDiscrepancy extends ActionDefinition<flagEntitlementDiscrepancy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagEntitlementDiscrepancy';
-    description: 'Marks a care level entitlement record as having a known discrepancy in the limit table.';
+    description: 'Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.';
     displayName: 'Flag Entitlement Discrepancy';
     modifiedEntities: {
       CareLevelEntitlement: {

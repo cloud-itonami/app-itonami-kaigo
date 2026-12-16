@@ -18,14 +18,17 @@ import type {
 
 export namespace LandingPageSection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
-    | 'displayOrder'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVisible'
-    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'order'
+    | 'repositoryAnchorId'
     | 'sectionKey'
     | 'updatedAt'
     | 'validationDigest';
@@ -39,15 +42,21 @@ export namespace LandingPageSection {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisplayOrder'
+     *   display name: 'ContentDigest'
      */
-    readonly displayOrder: $PropType['integer'] | undefined;
+    readonly contentDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +90,21 @@ export namespace LandingPageSection {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Order'
+     */
+    readonly order: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface LandingPageSection extends $ObjectTypeDefinition {
     strictProps: LandingPageSection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LandingPageSection';
-    description: 'A section of the Giemon Kaigo single-page application, tracking content blocks and their rendering state.';
+    description: 'A section of the Giemon Kaigo single-page landing site.';
     displayName: 'Landing Page Section';
     icon: {
       type: 'blueprint';
@@ -141,10 +162,10 @@ export interface LandingPageSection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       pricingPlans: $ObjectMetadata.Link<PricingPlan, true>;
@@ -157,15 +178,21 @@ export interface LandingPageSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisplayOrder'
+       *   display name: 'ContentDigest'
        */
-      displayOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +226,21 @@ export interface LandingPageSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Order'
+       */
+      order: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

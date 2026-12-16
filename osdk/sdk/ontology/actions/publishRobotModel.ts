@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishRobotModel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    careScenario: {
-      displayName: 'CareScenario';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    careLevelSupport: {
+      displayName: 'CareLevelSupport';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,23 +59,35 @@ export namespace publishRobotModel {
       nullable: true;
       type: 'boolean';
     };
-    modelCode: {
-      displayName: 'ModelCode';
+    modelName: {
+      displayName: 'ModelName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    productName: {
-      displayName: 'ProductName';
+    monthlyPrice: {
+      displayName: 'MonthlyPrice';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     releaseDate: {
       displayName: 'ReleaseDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,12 @@ export namespace publishRobotModel {
   };
 
   /**
-   * Publishes a robot model to the landing page, making it visible in the product introduction section.
+   * Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.
    */
   export interface Params {
-    readonly careScenario: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly careLevelSupport?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace publishRobotModel {
 
     readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly modelCode: ActionParam.PrimitiveType<'string'>;
+    readonly modelName: ActionParam.PrimitiveType<'string'>;
 
-    readonly productName: ActionParam.PrimitiveType<'string'>;
+    readonly monthlyPrice: ActionParam.PrimitiveType<'double'>;
 
-    readonly releaseDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly releaseDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishRobotModel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a robot model to the landing page, making it visible in the product introduction section.
+     * Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishRobotModel.Params,
@@ -132,29 +156,32 @@ export namespace publishRobotModel {
 }
 
 /**
- * Publishes a robot model to the landing page, making it visible in the product introduction section.
+ * Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} careScenario
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [careLevelSupport]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"string">} modelCode
- * @param {ActionParam.PrimitiveType<"string">} productName
- * @param {ActionParam.PrimitiveType<"timestamp">} [releaseDate]
+ * @param {ActionParam.PrimitiveType<"string">} modelName
+ * @param {ActionParam.PrimitiveType<"double">} monthlyPrice
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} releaseDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishRobotModel extends ActionDefinition<publishRobotModel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishRobotModel';
-    description: 'Publishes a robot model to the landing page, making it visible in the product introduction section.';
+    description: 'Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.';
     displayName: 'Publish Robot Model';
     modifiedEntities: {
       RobotModel: {

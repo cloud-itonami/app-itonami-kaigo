@@ -11,10 +11,12 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CareInsuranceBenefit,
   CareLevelEntitlement,
+  RepositoryAnchor,
   InquiryRequest,
+  InsuranceBenefitEstimate,
   LandingPageSection,
+  SekaiShushuDomain,
   PricingPlan,
   RobotModel,
 } from './ontology/objects.js';
