@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kaigo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,45 +128,24 @@ export const objRobotModel = defineObject({
   apiName: "RobotModel",
   displayName: "Robot Model",
   pluralDisplayName: "Robot Models",
-  description: "A home-care robot product listed on the Giemon Kaigo landing page, including specs and care scenarios.",
+  description: "A home-care robot product listed on the Giemon Kaigo landing page.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modelCode: str(),
-    productName: str(),
-    careScenario: str(),
+    modelName: str(),
     releaseDate: ts(),
+    monthlyPrice: dbl(),
     isAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCareInsuranceBenefit = defineObject({
-  apiName: "CareInsuranceBenefit",
-  displayName: "Care Insurance Benefit",
-  pluralDisplayName: "Care Insurance Benefits",
-  description: "A calculated estimate of the home-renovation cost subsidy (住宅改修費給付) available under long-term care insurance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    careLevel: str(),
-    estimatedSubsidyAmount: dbl(),
-    selfPayRatio: dbl(),
-    municipalityCode: str(),
-    isEstimateOnly: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    careLevelSupport: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,20 +155,49 @@ export const objCareLevelEntitlement = defineObject({
   apiName: "CareLevelEntitlement",
   displayName: "Care Level Entitlement",
   pluralDisplayName: "Care Level Entitlements",
-  description: "Entitlement limit table entry for a given care level, mapping to the maximum monthly benefit amount under long-term care insurance.",
+  description: "A row in the care-level entitlement table showing benefit limits per 要介護度.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    careLevelCode: str(),
-    monthlyLimitAmount: dbl(),
-    effectiveFrom: ts(),
-    hasKnownDiscrepancy: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    careLevel: str(),
+    monthlyLimit: dbl(),
+    copayRatio: dbl(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objInsuranceBenefitEstimate = defineObject({
+  apiName: "InsuranceBenefitEstimate",
+  displayName: "Insurance Benefit Estimate",
+  pluralDisplayName: "Insurance Benefit Estimates",
+  description: "A user-facing estimate of 住宅改修費給付 (home renovation benefit) computed from care level and renovation cost.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    renovationCost: dbl(),
+    estimatedBenefit: dbl(),
+    careLevelUsed: str(),
+    isDiscrepancyFlagged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,44 +207,23 @@ export const objPricingPlan = defineObject({
   apiName: "PricingPlan",
   displayName: "Pricing Plan",
   pluralDisplayName: "Pricing Plans",
-  description: "A pricing plan offered for robot rental or purchase, displayed on the landing page.",
+  description: "A pricing plan offered alongside robot rental on the landing page.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     planName: str(),
-    monthlyFeeAmount: dbl(),
-    contractTermMonths: int(),
-    includesMaintenance: bool(),
-    isFeatured: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objInquiryRequest = defineObject({
-  apiName: "InquiryRequest",
-  displayName: "Inquiry Request",
-  pluralDisplayName: "Inquiry Requests",
-  description: "An inbound inquiry or contact request submitted through the landing page inquiry form.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    inquiryType: str(),
-    submittedAt: ts(),
-    isResponded: bool(),
-    responseDeadline: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    basePrice: dbl(),
+    contractMonths: int(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,27 +233,57 @@ export const objLandingPageSection = defineObject({
   apiName: "LandingPageSection",
   displayName: "Landing Page Section",
   pluralDisplayName: "Landing Page Sections",
-  description: "A section of the Giemon Kaigo single-page application, tracking content blocks and their rendering state.",
+  description: "A section of the Giemon Kaigo single-page landing site.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sectionKey: str(),
-    displayOrder: int(),
+    order: int(),
     isVisible: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contentDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkModelPricingPlan = defineLink({
-  apiName: "modelPricingPlan",
+export const objInquiryRequest = defineObject({
+  apiName: "InquiryRequest",
+  displayName: "Inquiry Request",
+  pluralDisplayName: "Inquiry Requests",
+  description: "A customer inquiry submitted through the landing page contact form.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    submitterName: str(),
+    submitterEmail: str(),
+    messageBody: str(),
+    submittedAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkRobotPricingPlan = defineLink({
+  apiName: "robotPricingPlan",
   one: {
     object: objRobotModel,
     metadata: {
@@ -244,10 +305,10 @@ export const linkModelPricingPlan = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBenefitCareLevel = defineLink({
-  apiName: "benefitCareLevel",
+export const linkBenefitEstimateCareLevel = defineLink({
+  apiName: "benefitEstimateCareLevel",
   one: {
-    object: objCareInsuranceBenefit,
+    object: objInsuranceBenefitEstimate,
     metadata: {
       apiName: "careLevelEntitlements",
       displayName: "careLevelEntitlements",
@@ -258,9 +319,9 @@ export const linkBenefitCareLevel = defineLink({
   toMany: {
     object: objCareLevelEntitlement,
     metadata: {
-      apiName: "benefitRecords",
-      displayName: "benefitRecords",
-      pluralDisplayName: "benefitRecords",
+      apiName: "benefitEstimates",
+      displayName: "benefitEstimates",
+      pluralDisplayName: "benefitEstimates",
       visibility: "NORMAL",
     },
   },
@@ -304,9 +365,9 @@ export const linkSectionRobotModel = defineLink({
   toMany: {
     object: objRobotModel,
     metadata: {
-      apiName: "pageSections",
-      displayName: "pageSections",
-      pluralDisplayName: "pageSections",
+      apiName: "landingPageSections",
+      displayName: "landingPageSections",
+      pluralDisplayName: "landingPageSections",
       visibility: "NORMAL",
     },
   },
@@ -327,26 +388,72 @@ export const linkSectionPricingPlan = defineLink({
   toMany: {
     object: objPricingPlan,
     metadata: {
-      apiName: "pageSections",
-      displayName: "pageSections",
-      pluralDisplayName: "pageSections",
+      apiName: "landingPageSections",
+      displayName: "landingPageSections",
+      pluralDisplayName: "landingPageSections",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kaigoRobotBenefitToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kaigoRobotBenefitGovernedRecords",
+      displayName: "kaigoRobotBenefitGovernedRecords",
+      pluralDisplayName: "kaigoRobotBenefitGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRobotModel,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kaigoRobotBenefitToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kaigoRobotBenefitDomainItems",
+      displayName: "kaigoRobotBenefitDomainItems",
+      pluralDisplayName: "kaigoRobotBenefitDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRobotModel,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPublishRobotModel = defineCreateObjectAction({
   objectType: objRobotModel,
   apiName: "publish-robot-model",
   displayName: "Publish Robot Model",
-  description: "Publishes a robot model to the landing page, making it visible in the product introduction section.",
+  description: "Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modelCode: reqStr(),
-    productName: reqStr(),
-    careScenario: reqStr(),
+    modelName: reqStr(),
+    releaseDate: reqTs(),
+    monthlyPrice: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,35 +463,16 @@ export const actionPublishRobotModel = defineCreateObjectAction({
 });
 
 export const actionRecalculateBenefitEstimate = defineCreateObjectAction({
-  objectType: objCareInsuranceBenefit,
+  objectType: objInsuranceBenefitEstimate,
   apiName: "recalculate-benefit-estimate",
   displayName: "Recalculate Benefit Estimate",
-  description: "Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.",
+  description: "Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    careLevel: reqStr(),
-    estimatedSubsidyAmount: reqDbl(),
-    selfPayRatio: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagEntitlementDiscrepancy = defineCreateObjectAction({
-  objectType: objCareLevelEntitlement,
-  apiName: "flag-entitlement-discrepancy",
-  displayName: "Flag Entitlement Discrepancy",
-  description: "Marks a care level entitlement record as having a known discrepancy in the limit table.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    careLevelCode: reqStr(),
-    monthlyLimitAmount: reqDbl(),
-    effectiveFrom: reqTs(),
+    renovationCost: reqDbl(),
+    estimatedBenefit: reqDbl(),
+    careLevelUsed: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +485,13 @@ export const actionSubmitInquiry = defineCreateObjectAction({
   objectType: objInquiryRequest,
   apiName: "submit-inquiry",
   displayName: "Submit Inquiry",
-  description: "Creates a new inquiry request record from the landing page contact form.",
+  description: "Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    inquiryType: reqStr(),
-    submittedAt: reqTs(),
-    isResponded: reqBool(),
+    submitterName: reqStr(),
+    submitterEmail: reqStr(),
+    messageBody: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +504,32 @@ export const actionToggleSectionVisibility = defineCreateObjectAction({
   objectType: objLandingPageSection,
   apiName: "toggle-section-visibility",
   displayName: "Toggle Section Visibility",
-  description: "Toggles the visibility state of a landing page section.",
+  description: "Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sectionKey: reqStr(),
-    displayOrder: reqInt(),
+    order: reqInt(),
     isVisible: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFlagEntitlementDiscrepancy = defineCreateObjectAction({
+  objectType: objCareLevelEntitlement,
+  apiName: "flag-entitlement-discrepancy",
+  displayName: "Flag Entitlement Discrepancy",
+  description: "Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    careLevel: reqStr(),
+    monthlyLimit: reqDbl(),
+    copayRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

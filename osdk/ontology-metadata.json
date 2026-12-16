@@ -2,7 +2,7 @@
   "actionTypes": {
     "flag-entitlement-discrepancy": {
       "apiName": "flag-entitlement-discrepancy",
-      "description": "Marks a care level entitlement record as having a known discrepancy in the limit table.",
+      "description": "Marks a CareLevelEntitlement row as suspect by recording a discrepancy note, used when the 2-tier offset in the entitlement table is detected.",
       "displayName": "Flag Entitlement Discrepancy",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
-        "careLevelCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CareLevelCode",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "careLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CareLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "copayRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CopayRatio",
           "required": true,
           "typeClasses": []
         },
@@ -26,15 +44,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectiveFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveFrom",
           "required": true,
           "typeClasses": []
         },
@@ -118,22 +127,40 @@
             }
           }
         },
-        "hasKnownDiscrepancy": {
+        "lastUpdated": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "HasKnownDiscrepancy",
+          "displayName": "LastUpdated",
           "required": false,
           "typeClasses": []
         },
-        "monthlyLimitAmount": {
+        "monthlyLimit": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MonthlyLimitAmount",
+          "displayName": "MonthlyLimit",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "publish-robot-model": {
       "apiName": "publish-robot-model",
-      "description": "Publishes a robot model to the landing page, making it visible in the product introduction section.",
+      "description": "Sets isAvailable to true and records the release timestamp, making the robot model visible on the landing page.",
       "displayName": "Publish Robot Model",
       "operations": [
         {
@@ -169,13 +196,22 @@
         }
       ],
       "parameters": {
-        "careScenario": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CareScenario",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "careLevelSupport": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CareLevelSupport",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,22 +312,31 @@
           "required": false,
           "typeClasses": []
         },
-        "modelCode": {
+        "modelName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelCode",
+          "displayName": "ModelName",
           "required": true,
           "typeClasses": []
         },
-        "productName": {
+        "monthlyPrice": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonthlyPrice",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProductName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "releaseDate": {
@@ -300,6 +345,15 @@
           },
           "description": "",
           "displayName": "ReleaseDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,21 +381,30 @@
     },
     "recalculate-benefit-estimate": {
       "apiName": "recalculate-benefit-estimate",
-      "description": "Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.",
+      "description": "Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.",
       "displayName": "Recalculate Benefit Estimate",
       "operations": [
         {
-          "objectTypeApiName": "CareInsuranceBenefit",
+          "objectTypeApiName": "InsuranceBenefitEstimate",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "careLevel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CareLevel",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "careLevelUsed": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CareLevelUsed",
           "required": true,
           "typeClasses": []
         },
@@ -372,12 +435,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedSubsidyAmount": {
+        "estimatedBenefit": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedSubsidyAmount",
+          "displayName": "EstimatedBenefit",
           "required": true,
           "typeClasses": []
         },
@@ -443,31 +506,40 @@
             }
           }
         },
-        "isEstimateOnly": {
+        "isDiscrepancyFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEstimateOnly",
+          "displayName": "IsDiscrepancyFlagged",
           "required": false,
           "typeClasses": []
         },
-        "municipalityCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MunicipalityCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "selfPayRatio": {
+        "renovationCost": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SelfPayRatio",
+          "displayName": "RenovationCost",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +566,7 @@
     },
     "submit-inquiry": {
       "apiName": "submit-inquiry",
-      "description": "Creates a new inquiry request record from the landing page contact form.",
+      "description": "Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.",
       "displayName": "Submit Inquiry",
       "operations": [
         {
@@ -503,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,30 +673,39 @@
             }
           }
         },
-        "inquiryType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InquiryType",
-          "required": true,
-          "typeClasses": []
-        },
-        "isResponded": {
+        "isResolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResponded",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "messageBody": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MessageBody",
           "required": true,
           "typeClasses": []
         },
-        "responseDeadline": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResponseDeadline",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -625,6 +715,24 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "submitterEmail": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmitterEmail",
+          "required": true,
+          "typeClasses": []
+        },
+        "submitterName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmitterName",
           "required": true,
           "typeClasses": []
         },
@@ -652,7 +760,7 @@
     },
     "toggle-section-visibility": {
       "apiName": "toggle-section-visibility",
-      "description": "Toggles the visibility state of a landing page section.",
+      "description": "Flips the isVisible boolean on the target LandingPageSection to control whether it renders on the SPA.",
       "displayName": "Toggle Section Visibility",
       "operations": [
         {
@@ -661,21 +769,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayOrder": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DisplayOrder",
           "required": true,
           "typeClasses": []
         },
@@ -768,12 +885,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "order": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Order",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -811,302 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kaigo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "CareInsuranceBenefit": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "careLevelEntitlements",
-          "cardinality": "MANY",
-          "displayName": "careLevelEntitlements",
-          "linkTypeRid": "ri.CareInsuranceBenefit.benefit-care-level.CareLevelEntitlement",
-          "objectTypeApiName": "CareLevelEntitlement",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "CareInsuranceBenefit",
-        "datasources": [],
-        "description": "A calculated estimate of the home-renovation cost subsidy (住宅改修費給付) available under long-term care insurance.",
-        "displayName": "Care Insurance Benefit",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "careLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CareLevel",
-            "rid": "ri.CareInsuranceBenefit.careLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.CareInsuranceBenefit.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.CareInsuranceBenefit.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CareInsuranceBenefit.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "estimatedSubsidyAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedSubsidyAmount",
-            "rid": "ri.CareInsuranceBenefit.estimatedSubsidyAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CareInsuranceBenefit.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.CareInsuranceBenefit.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isEstimateOnly": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEstimateOnly",
-            "rid": "ri.CareInsuranceBenefit.isEstimateOnly",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "municipalityCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MunicipalityCode",
-            "rid": "ri.CareInsuranceBenefit.municipalityCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "selfPayRatio": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SelfPayRatio",
-            "rid": "ri.CareInsuranceBenefit.selfPayRatio",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.CareInsuranceBenefit.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.CareInsuranceBenefit.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.CareInsuranceBenefit",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "CareLevelEntitlement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,12 +1057,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "benefitRecords",
+          "apiName": "benefitEstimates",
           "cardinality": "ONE",
-          "displayName": "benefitRecords",
+          "displayName": "benefitEstimates",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CareInsuranceBenefit.benefit-care-level.CareLevelEntitlement",
-          "objectTypeApiName": "CareInsuranceBenefit",
+          "linkTypeRid": "ri.InsuranceBenefitEstimate.benefit-estimate-care-level.CareLevelEntitlement",
+          "objectTypeApiName": "InsuranceBenefitEstimate",
           "status": "ACTIVE"
         }
       ],
@@ -1128,7 +1070,7 @@
         "aliases": [],
         "apiName": "CareLevelEntitlement",
         "datasources": [],
-        "description": "Entitlement limit table entry for a given care level, mapping to the maximum monthly benefit amount under long-term care insurance.",
+        "description": "A row in the care-level entitlement table showing benefit limits per 要介護度.",
         "displayName": "Care Level Entitlement",
         "icon": {
           "color": "#2D72D2",
@@ -1138,12 +1080,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "careLevelCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CareLevelCode",
-            "rid": "ri.CareLevelEntitlement.careLevelCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CareLevelEntitlement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "careLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CareLevel",
+            "rid": "ri.CareLevelEntitlement.careLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "copayRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CopayRatio",
+            "rid": "ri.CareLevelEntitlement.copayRatio",
             "status": {
               "type": "active"
             },
@@ -1156,18 +1122,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CareLevelEntitlement.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveFrom": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveFrom",
-            "rid": "ri.CareLevelEntitlement.effectiveFrom",
             "status": {
               "type": "active"
             },
@@ -1222,24 +1176,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasKnownDiscrepancy": {
+          "lastUpdated": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "HasKnownDiscrepancy",
-            "rid": "ri.CareLevelEntitlement.hasKnownDiscrepancy",
+            "displayName": "LastUpdated",
+            "rid": "ri.CareLevelEntitlement.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "monthlyLimitAmount": {
+          "monthlyLimit": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MonthlyLimitAmount",
-            "rid": "ri.CareLevelEntitlement.monthlyLimitAmount",
+            "displayName": "MonthlyLimit",
+            "rid": "ri.CareLevelEntitlement.monthlyLimit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CareLevelEntitlement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CareLevelEntitlement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1280,7 +1258,7 @@
     "InquiryRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1301,7 +1279,7 @@
         "aliases": [],
         "apiName": "InquiryRequest",
         "datasources": [],
-        "description": "An inbound inquiry or contact request submitted through the landing page inquiry form.",
+        "description": "A customer inquiry submitted through the landing page contact form.",
         "displayName": "Inquiry Request",
         "icon": {
           "color": "#2D72D2",
@@ -1311,6 +1289,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InquiryRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1371,36 +1361,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inquiryType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InquiryType",
-            "rid": "ri.InquiryRequest.inquiryType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isResponded": {
+          "isResolved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResponded",
-            "rid": "ri.InquiryRequest.isResponded",
+            "displayName": "IsResolved",
+            "rid": "ri.InquiryRequest.isResolved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseDeadline": {
+          "messageBody": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ResponseDeadline",
-            "rid": "ri.InquiryRequest.responseDeadline",
+            "displayName": "MessageBody",
+            "rid": "ri.InquiryRequest.messageBody",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InquiryRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InquiryRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1413,6 +1415,30 @@
             },
             "displayName": "SubmittedAt",
             "rid": "ri.InquiryRequest.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submitterEmail": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmitterEmail",
+            "rid": "ri.InquiryRequest.submitterEmail",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submitterName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmitterName",
+            "rid": "ri.InquiryRequest.submitterName",
             "status": {
               "type": "active"
             },
@@ -1450,10 +1476,219 @@
       },
       "sharedPropertyTypeMapping": {}
     },
+    "InsuranceBenefitEstimate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "careLevelEntitlements",
+          "cardinality": "MANY",
+          "displayName": "careLevelEntitlements",
+          "linkTypeRid": "ri.InsuranceBenefitEstimate.benefit-estimate-care-level.CareLevelEntitlement",
+          "objectTypeApiName": "CareLevelEntitlement",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "InsuranceBenefitEstimate",
+        "datasources": [],
+        "description": "A user-facing estimate of 住宅改修費給付 (home renovation benefit) computed from care level and renovation cost.",
+        "displayName": "Insurance Benefit Estimate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InsuranceBenefitEstimate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "careLevelUsed": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CareLevelUsed",
+            "rid": "ri.InsuranceBenefitEstimate.careLevelUsed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.InsuranceBenefitEstimate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.InsuranceBenefitEstimate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.InsuranceBenefitEstimate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedBenefit": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedBenefit",
+            "rid": "ri.InsuranceBenefitEstimate.estimatedBenefit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.InsuranceBenefitEstimate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.InsuranceBenefitEstimate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDiscrepancyFlagged": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDiscrepancyFlagged",
+            "rid": "ri.InsuranceBenefitEstimate.isDiscrepancyFlagged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InsuranceBenefitEstimate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renovationCost": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RenovationCost",
+            "rid": "ri.InsuranceBenefitEstimate.renovationCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InsuranceBenefitEstimate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.InsuranceBenefitEstimate.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.InsuranceBenefitEstimate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.InsuranceBenefitEstimate",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
     "LandingPageSection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1482,7 +1717,7 @@
         "aliases": [],
         "apiName": "LandingPageSection",
         "datasources": [],
-        "description": "A section of the Giemon Kaigo single-page application, tracking content blocks and their rendering state.",
+        "description": "A section of the Giemon Kaigo single-page landing site.",
         "displayName": "Landing Page Section",
         "icon": {
           "color": "#2D72D2",
@@ -1492,24 +1727,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.LandingPageSection.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LandingPageSection.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayOrder": {
+          "contentDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DisplayOrder",
-            "rid": "ri.LandingPageSection.displayOrder",
+            "displayName": "ContentDigest",
+            "rid": "ri.LandingPageSection.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LandingPageSection.createdAt",
             "status": {
               "type": "active"
             },
@@ -1576,12 +1823,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.LandingPageSection.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LandingPageSection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "order": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Order",
+            "rid": "ri.LandingPageSection.order",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LandingPageSection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1634,7 +1905,7 @@
     "PricingPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1647,14 +1918,14 @@
           "cardinality": "ONE",
           "displayName": "robotModels",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RobotModel.model-pricing-plan.PricingPlan",
+          "linkTypeRid": "ri.RobotModel.robot-pricing-plan.PricingPlan",
           "objectTypeApiName": "RobotModel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pageSections",
+          "apiName": "landingPageSections",
           "cardinality": "ONE",
-          "displayName": "pageSections",
+          "displayName": "landingPageSections",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.LandingPageSection.section-pricing-plan.PricingPlan",
           "objectTypeApiName": "LandingPageSection",
@@ -1665,7 +1936,7 @@
         "aliases": [],
         "apiName": "PricingPlan",
         "datasources": [],
-        "description": "A pricing plan offered for robot rental or purchase, displayed on the landing page.",
+        "description": "A pricing plan offered alongside robot rental on the landing page.",
         "displayName": "Pricing Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1675,12 +1946,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contractTermMonths": {
+          "basePrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BasePrice",
+            "rid": "ri.PricingPlan.basePrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PricingPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractMonths": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ContractTermMonths",
-            "rid": "ri.PricingPlan.contractTermMonths",
+            "displayName": "ContractMonths",
+            "rid": "ri.PricingPlan.contractMonths",
             "status": {
               "type": "active"
             },
@@ -1747,36 +2042,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "includesMaintenance": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IncludesMaintenance",
-            "rid": "ri.PricingPlan.includesMaintenance",
+            "displayName": "IsActive",
+            "rid": "ri.PricingPlan.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFeatured": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFeatured",
-            "rid": "ri.PricingPlan.isFeatured",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "monthlyFeeAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MonthlyFeeAmount",
-            "rid": "ri.PricingPlan.monthlyFeeAmount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PricingPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1789,6 +2072,18 @@
             },
             "displayName": "PlanName",
             "rid": "ri.PricingPlan.planName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PricingPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1829,7 +2124,7 @@
     "RobotModel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1841,7 +2136,7 @@
           "apiName": "pricingPlans",
           "cardinality": "MANY",
           "displayName": "pricingPlans",
-          "linkTypeRid": "ri.RobotModel.model-pricing-plan.PricingPlan",
+          "linkTypeRid": "ri.RobotModel.robot-pricing-plan.PricingPlan",
           "objectTypeApiName": "PricingPlan",
           "status": "ACTIVE"
         },
@@ -1855,12 +2150,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "pageSections",
+          "apiName": "landingPageSections",
           "cardinality": "ONE",
-          "displayName": "pageSections",
+          "displayName": "landingPageSections",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.LandingPageSection.section-robot-model.RobotModel",
           "objectTypeApiName": "LandingPageSection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaigo-robot-benefit-to-repository-anchor.RobotModel",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaigo-robot-benefit-to-canonical-parent.RobotModel",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2181,7 @@
         "aliases": [],
         "apiName": "RobotModel",
         "datasources": [],
-        "description": "A home-care robot product listed on the Giemon Kaigo landing page, including specs and care scenarios.",
+        "description": "A home-care robot product listed on the Giemon Kaigo landing page.",
         "displayName": "Robot Model",
         "icon": {
           "color": "#2D72D2",
@@ -1878,12 +2191,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "careScenario": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CareScenario",
-            "rid": "ri.RobotModel.careScenario",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RobotModel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "careLevelSupport": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CareLevelSupport",
+            "rid": "ri.RobotModel.careLevelSupport",
             "status": {
               "type": "active"
             },
@@ -1962,24 +2287,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelCode": {
+          "modelName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelCode",
-            "rid": "ri.RobotModel.modelCode",
+            "displayName": "ModelName",
+            "rid": "ri.RobotModel.modelName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productName": {
+          "monthlyPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MonthlyPrice",
+            "rid": "ri.RobotModel.monthlyPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductName",
-            "rid": "ri.RobotModel.productName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RobotModel.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1992,6 +2329,18 @@
             },
             "displayName": "ReleaseDate",
             "rid": "ri.RobotModel.releaseDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RobotModel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2028,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaigoRobotBenefitGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kaigoRobotBenefitGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaigo-robot-benefit-to-repository-anchor.RobotModel",
+          "objectTypeApiName": "RobotModel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaigoRobotBenefitDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kaigoRobotBenefitDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaigo-robot-benefit-to-canonical-parent.RobotModel",
+          "objectTypeApiName": "RobotModel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKaigo",
-    "description": "Ontology for the Giemon Kaigo home-care robot landing page, covering robot models, care-insurance benefit estimation, care-level entitlements, pricing plans, and inquiry routing.",
-    "displayName": "Giemon Kaigo Robot Care Ontology",
+    "description": "Ontology for the Giemon Kaigo home-care robot landing page, covering robot models, care-level entitlements, insurance benefit estimates, pricing plans, landing-page sections, and inquiry requests.",
+    "displayName": "Giemon Kaigo Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaigo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

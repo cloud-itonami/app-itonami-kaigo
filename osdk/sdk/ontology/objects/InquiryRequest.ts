@@ -17,15 +17,19 @@ import type {
 
 export namespace InquiryRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inquiryType'
-    | 'isResponded'
-    | 'responseDeadline'
+    | 'isResolved'
+    | 'messageBody'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'submittedAt'
+    | 'submitterEmail'
+    | 'submitterName'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +38,12 @@ export namespace InquiryRequest {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +77,45 @@ export namespace InquiryRequest {
     /**
      *   property status: active
      *
-     *   display name: 'InquiryType'
+     *   display name: 'IsResolved'
      */
-    readonly inquiryType: $PropType['string'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsResponded'
+     *   display name: 'MessageBody'
      */
-    readonly isResponded: $PropType['boolean'] | undefined;
+    readonly messageBody: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseDeadline'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly responseDeadline: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SubmittedAt'
      */
     readonly submittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmitterEmail'
+     */
+    readonly submitterEmail: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmitterName'
+     */
+    readonly submitterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface InquiryRequest extends $ObjectTypeDefinition {
     strictProps: InquiryRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InquiryRequest';
-    description: 'An inbound inquiry or contact request submitted through the landing page inquiry form.';
+    description: 'A customer inquiry submitted through the landing page contact form.';
     displayName: 'Inquiry Request';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface InquiryRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       robotModels: $ObjectMetadata.Link<RobotModel, true>;
@@ -151,6 +179,12 @@ export interface InquiryRequest extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +218,45 @@ export interface InquiryRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InquiryType'
+       *   display name: 'IsResolved'
        */
-      inquiryType: $PropertyDef<'string', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsResponded'
+       *   display name: 'MessageBody'
        */
-      isResponded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      messageBody: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseDeadline'
+       *   display name: 'OntologyVerificationState'
        */
-      responseDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SubmittedAt'
        */
       submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmitterEmail'
+       */
+      submitterEmail: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmitterName'
+       */
+      submitterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

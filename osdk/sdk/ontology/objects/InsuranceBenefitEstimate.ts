@@ -15,18 +15,20 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareInsuranceBenefit {
+export namespace InsuranceBenefitEstimate {
   export type PropertyKeys =
-    | 'careLevel'
+    | 'canonicalTargetId'
+    | 'careLevelUsed'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedSubsidyAmount'
+    | 'estimatedBenefit'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEstimateOnly'
-    | 'municipalityCode'
-    | 'selfPayRatio'
+    | 'isDiscrepancyFlagged'
+    | 'ontologyVerificationState'
+    | 'renovationCost'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,15 @@ export namespace CareInsuranceBenefit {
     /**
      *   property status: active
      *
-     *   display name: 'CareLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CareLevelUsed'
+     */
+    readonly careLevelUsed: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +70,9 @@ export namespace CareInsuranceBenefit {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedSubsidyAmount'
+     *   display name: 'EstimatedBenefit'
      */
-    readonly estimatedSubsidyAmount: $PropType['double'] | undefined;
+    readonly estimatedBenefit: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +88,27 @@ export namespace CareInsuranceBenefit {
     /**
      *   property status: active
      *
-     *   display name: 'IsEstimateOnly'
+     *   display name: 'IsDiscrepancyFlagged'
      */
-    readonly isEstimateOnly: $PropType['boolean'] | undefined;
+    readonly isDiscrepancyFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly municipalityCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SelfPayRatio'
+     *   display name: 'RenovationCost'
      */
-    readonly selfPayRatio: $PropType['double'] | undefined;
+    readonly renovationCost: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CareInsuranceBenefit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareInsuranceBenefit, CareInsuranceBenefit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<InsuranceBenefitEstimate, InsuranceBenefitEstimate.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareInsuranceBenefit.Props = keyof CareInsuranceBenefit.Props,
-  > = $Osdk.Instance<CareInsuranceBenefit, OPTIONS, K>;
+    K extends keyof InsuranceBenefitEstimate.Props = keyof InsuranceBenefitEstimate.Props,
+  > = $Osdk.Instance<InsuranceBenefitEstimate, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareInsuranceBenefit.Props = keyof CareInsuranceBenefit.Props,
+    K extends keyof InsuranceBenefitEstimate.Props = keyof InsuranceBenefitEstimate.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
+export interface InsuranceBenefitEstimate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareInsuranceBenefit';
+  apiName: 'InsuranceBenefitEstimate';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareInsuranceBenefit.ObjectSet;
-    props: CareInsuranceBenefit.Props;
-    linksType: CareInsuranceBenefit.Links;
-    strictProps: CareInsuranceBenefit.StrictProps;
+    objectSet: InsuranceBenefitEstimate.ObjectSet;
+    props: InsuranceBenefitEstimate.Props;
+    linksType: InsuranceBenefitEstimate.Links;
+    strictProps: InsuranceBenefitEstimate.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'CareInsuranceBenefit';
-    description: 'A calculated estimate of the home-renovation cost subsidy (住宅改修費給付) available under long-term care insurance.';
-    displayName: 'Care Insurance Benefit';
+    apiName: 'InsuranceBenefitEstimate';
+    description: 'A user-facing estimate of 住宅改修費給付 (home renovation benefit) computed from care level and renovation cost.';
+    displayName: 'Insurance Benefit Estimate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +160,10 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       careLevelEntitlements: $ObjectMetadata.Link<CareLevelEntitlement, true>;
@@ -161,9 +175,15 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CareLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      careLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CareLevelUsed'
+       */
+      careLevelUsed: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +205,9 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedSubsidyAmount'
+       *   display name: 'EstimatedBenefit'
        */
-      estimatedSubsidyAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      estimatedBenefit: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEstimateOnly'
+       *   display name: 'IsDiscrepancyFlagged'
        */
-      isEstimateOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDiscrepancyFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityCode'
+       *   display name: 'OntologyVerificationState'
        */
-      municipalityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SelfPayRatio'
+       *   display name: 'RenovationCost'
        */
-      selfPayRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      renovationCost: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +257,7 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CareInsuranceBenefit';
+    rid: 'ri.InsuranceBenefitEstimate';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +265,13 @@ export interface CareInsuranceBenefit extends $ObjectTypeDefinition {
   };
 }
 
-export const CareInsuranceBenefit = {
+export const InsuranceBenefitEstimate = {
   type: 'object',
-  apiName: 'CareInsuranceBenefit',
+  apiName: 'InsuranceBenefitEstimate',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareInsuranceBenefit',
+    rid: 'ri.InsuranceBenefitEstimate',
   },
-} satisfies CareInsuranceBenefit & { internalDoNotUseMetadata: { rid: string } } as CareInsuranceBenefit;
+} satisfies InsuranceBenefitEstimate & { internalDoNotUseMetadata: { rid: string } } as InsuranceBenefitEstimate;

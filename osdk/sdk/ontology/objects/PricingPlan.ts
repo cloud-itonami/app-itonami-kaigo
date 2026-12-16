@@ -18,21 +18,23 @@ import type {
 
 export namespace PricingPlan {
   export type PropertyKeys =
-    | 'contractTermMonths'
+    | 'basePrice'
+    | 'canonicalTargetId'
+    | 'contractMonths'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'includesMaintenance'
-    | 'isFeatured'
-    | 'monthlyFeeAmount'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'planName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pageSections: $SingleLinkAccessor<LandingPageSection>;
+    readonly landingPageSections: $SingleLinkAccessor<LandingPageSection>;
     readonly robotModels: $SingleLinkAccessor<RobotModel>;
   }
 
@@ -40,9 +42,21 @@ export namespace PricingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'ContractTermMonths'
+     *   display name: 'BasePrice'
      */
-    readonly contractTermMonths: $PropType['integer'] | undefined;
+    readonly basePrice: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractMonths'
+     */
+    readonly contractMonths: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +90,27 @@ export namespace PricingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IncludesMaintenance'
+     *   display name: 'IsActive'
      */
-    readonly includesMaintenance: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFeatured'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFeatured: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MonthlyFeeAmount'
-     */
-    readonly monthlyFeeAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PlanName'
      */
     readonly planName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface PricingPlan extends $ObjectTypeDefinition {
     strictProps: PricingPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PricingPlan';
-    description: 'A pricing plan offered for robot rental or purchase, displayed on the landing page.';
+    description: 'A pricing plan offered alongside robot rental on the landing page.';
     displayName: 'Pricing Plan';
     icon: {
       type: 'blueprint';
@@ -148,13 +162,13 @@ export interface PricingPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pageSections: $ObjectMetadata.Link<LandingPageSection, false>;
+      landingPageSections: $ObjectMetadata.Link<LandingPageSection, false>;
       robotModels: $ObjectMetadata.Link<RobotModel, false>;
     };
     pluralDisplayName: '';
@@ -164,9 +178,21 @@ export interface PricingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContractTermMonths'
+       *   display name: 'BasePrice'
        */
-      contractTermMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      basePrice: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractMonths'
+       */
+      contractMonths: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +226,27 @@ export interface PricingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncludesMaintenance'
+       *   display name: 'IsActive'
        */
-      includesMaintenance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFeatured'
+       *   display name: 'OntologyVerificationState'
        */
-      isFeatured: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MonthlyFeeAmount'
-       */
-      monthlyFeeAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PlanName'
        */
       planName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

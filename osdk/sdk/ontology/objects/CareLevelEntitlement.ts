@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareInsuranceBenefit } from './CareInsuranceBenefit.js';
+import type { InsuranceBenefitEstimate } from './InsuranceBenefitEstimate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +17,50 @@ import type {
 
 export namespace CareLevelEntitlement {
   export type PropertyKeys =
-    | 'careLevelCode'
+    | 'canonicalTargetId'
+    | 'careLevel'
+    | 'copayRatio'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasKnownDiscrepancy'
-    | 'monthlyLimitAmount'
+    | 'lastUpdated'
+    | 'monthlyLimit'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly benefitRecords: $SingleLinkAccessor<CareInsuranceBenefit>;
+    readonly benefitEstimates: $SingleLinkAccessor<InsuranceBenefitEstimate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CareLevelCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careLevelCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CareLevel'
+     */
+    readonly careLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CopayRatio'
+     */
+    readonly copayRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace CareLevelEntitlement {
     /**
      *   property status: active
      *
-     *   display name: 'HasKnownDiscrepancy'
+     *   display name: 'LastUpdated'
      */
-    readonly hasKnownDiscrepancy: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonthlyLimitAmount'
+     *   display name: 'MonthlyLimit'
      */
-    readonly monthlyLimitAmount: $PropType['double'] | undefined;
+    readonly monthlyLimit: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CareLevelEntitlement extends $ObjectTypeDefinition {
     strictProps: CareLevelEntitlement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CareLevelEntitlement';
-    description: 'Entitlement limit table entry for a given care level, mapping to the maximum monthly benefit amount under long-term care insurance.';
+    description: 'A row in the care-level entitlement table showing benefit limits per 要介護度.';
     displayName: 'Care Level Entitlement';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CareLevelEntitlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      benefitRecords: $ObjectMetadata.Link<CareInsuranceBenefit, false>;
+      benefitEstimates: $ObjectMetadata.Link<InsuranceBenefitEstimate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +175,27 @@ export interface CareLevelEntitlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CareLevelCode'
+       *   display name: 'CanonicalTargetId'
        */
-      careLevelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CareLevel'
+       */
+      careLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CopayRatio'
+       */
+      copayRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface CareLevelEntitlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasKnownDiscrepancy'
+       *   display name: 'LastUpdated'
        */
-      hasKnownDiscrepancy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonthlyLimitAmount'
+       *   display name: 'MonthlyLimit'
        */
-      monthlyLimitAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      monthlyLimit: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recalculateBenefitEstimate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    careLevel: {
-      displayName: 'CareLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    careLevelUsed: {
+      displayName: 'CareLevelUsed';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,8 +41,8 @@ export namespace recalculateBenefitEstimate {
       nullable: false;
       type: 'string';
     };
-    estimatedSubsidyAmount: {
-      displayName: 'EstimatedSubsidyAmount';
+    estimatedBenefit: {
+      displayName: 'EstimatedBenefit';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -53,23 +59,29 @@ export namespace recalculateBenefitEstimate {
       nullable: false;
       type: 'string';
     };
-    isEstimateOnly: {
-      displayName: 'IsEstimateOnly';
+    isDiscrepancyFlagged: {
+      displayName: 'IsDiscrepancyFlagged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    municipalityCode: {
-      displayName: 'MunicipalityCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    selfPayRatio: {
-      displayName: 'SelfPayRatio';
+    renovationCost: {
+      displayName: 'RenovationCost';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,12 @@ export namespace recalculateBenefitEstimate {
   };
 
   /**
-   * Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.
+   * Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.
    */
   export interface Params {
-    readonly careLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly careLevelUsed: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +111,19 @@ export namespace recalculateBenefitEstimate {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedSubsidyAmount: ActionParam.PrimitiveType<'double'>;
+    readonly estimatedBenefit: ActionParam.PrimitiveType<'double'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEstimateOnly?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDiscrepancyFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly municipalityCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly selfPayRatio: ActionParam.PrimitiveType<'double'>;
+    readonly renovationCost: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace recalculateBenefitEstimate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.
+     * Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recalculateBenefitEstimate.Params,
@@ -132,32 +148,34 @@ export namespace recalculateBenefitEstimate {
 }
 
 /**
- * Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.
+ * Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} careLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} careLevelUsed
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} estimatedSubsidyAmount
+ * @param {ActionParam.PrimitiveType<"double">} estimatedBenefit
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEstimateOnly]
- * @param {ActionParam.PrimitiveType<"string">} [municipalityCode]
- * @param {ActionParam.PrimitiveType<"double">} selfPayRatio
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDiscrepancyFlagged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} renovationCost
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recalculateBenefitEstimate extends ActionDefinition<recalculateBenefitEstimate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recalculateBenefitEstimate';
-    description: 'Recalculates the home-renovation subsidy estimate based on updated care level entitlement data.';
+    description: 'Re-runs the benefit calculation using the linked CareLevelEntitlement and updates estimatedBenefit and isDiscrepancyFlagged.';
     displayName: 'Recalculate Benefit Estimate';
     modifiedEntities: {
-      CareInsuranceBenefit: {
+      InsuranceBenefitEstimate: {
         created: true;
         modified: false;
       };

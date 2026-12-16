@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitInquiry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,47 @@ export namespace submitInquiry {
       nullable: false;
       type: 'string';
     };
-    inquiryType: {
-      displayName: 'InquiryType';
+    isResolved: {
+      displayName: 'IsResolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    messageBody: {
+      displayName: 'MessageBody';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isResponded: {
-      displayName: 'IsResponded';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    responseDeadline: {
-      displayName: 'ResponseDeadline';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    submitterEmail: {
+      displayName: 'SubmitterEmail';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submitterName: {
+      displayName: 'SubmitterName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace submitInquiry {
   };
 
   /**
-   * Creates a new inquiry request record from the landing page contact form.
+   * Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace submitInquiry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inquiryType: ActionParam.PrimitiveType<'string'>;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isResponded: ActionParam.PrimitiveType<'boolean'>;
+    readonly messageBody: ActionParam.PrimitiveType<'string'>;
 
-    readonly responseDeadline?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly submitterEmail: ActionParam.PrimitiveType<'string'>;
+
+    readonly submitterName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace submitInquiry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new inquiry request record from the landing page contact form.
+     * Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitInquiry.Params,
@@ -124,28 +156,32 @@ export namespace submitInquiry {
 }
 
 /**
- * Creates a new inquiry request record from the landing page contact form.
+ * Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inquiryType
- * @param {ActionParam.PrimitiveType<"boolean">} isResponded
- * @param {ActionParam.PrimitiveType<"timestamp">} [responseDeadline]
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} messageBody
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"string">} submitterEmail
+ * @param {ActionParam.PrimitiveType<"string">} submitterName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitInquiry extends ActionDefinition<submitInquiry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitInquiry';
-    description: 'Creates a new inquiry request record from the landing page contact form.';
+    description: 'Creates a new InquiryRequest record from the landing page contact form with submittedAt set to the current time.';
     displayName: 'Submit Inquiry';
     modifiedEntities: {
       InquiryRequest: {
